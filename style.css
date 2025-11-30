@@ -1,0 +1,204 @@
+:root {
+    --bg-dark: #121212;
+    --card-bg: rgba(30, 30, 30, 0.95);
+    --grove-green: #4caf50;
+    --ballas-purple: #9c27b0;
+    --text-white: #ffffff;
+    --highlight: rgba(255, 255, 255, 0.15); /* Cor para mostrar onde deve jogar */
+}
+
+/* ... (Mantenha o reset e body igual ao anterior) ... */
+
+body {
+    background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('gta-theme.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-white);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    max-width: 500px; /* Aumentei um pouco pro V2 caber */
+    width: 95%;
+}
+
+/* --- Botão de Configuração e Modal --- */
+.settings-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.5s;
+}
+
+.settings-btn:hover { transform: rotate(90deg); }
+
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--bg-dark);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid var(--grove-green);
+    width: 300px;
+}
+
+.close-btn {
+    float: right;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.mode-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 15px;
+    background: #333;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.mode-btn:hover { background: var(--grove-green); color: black; }
+
+/* --- Badge de Versão --- */
+.badge {
+    font-size: 0.8rem;
+    background: #333;
+    padding: 2px 8px;
+    border-radius: 5px;
+    vertical-align: middle;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Grid V1 (Clássico) --- */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.cell {
+    height: 80px; /* Um pouco menor para caber na tela se for mobile */
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 2.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* --- GRID V2 (ULTIMATE) --- */
+.hidden { display: none !important; }
+
+.ultimate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px; /* Espaço entre os tabuleiros grandes */
+    margin-bottom: 20px;
+    background-color: #000; /* Linhas divisórias pretas */
+    padding: 5px;
+    border-radius: 10px;
+}
+
+/* O Tabuleiro Pequeno (3x3) */
+.small-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background-color: #161616;
+    padding: 2px;
+    position: relative; /* Para o overlay de vitória */
+}
+
+/* Destaque para o tabuleiro onde o jogador DEVE jogar */
+.small-board.active-target {
+    background-color: #000; 
+    box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);
+    border: 2px solid var(--grove-green);
+    z-index: 10;
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+}
+
+.small-cell {
+    height: 35px;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.small-cell:hover { background-color: #444; }
+
+.small-board.won-x::after {
+    content: "X";
+    position: absolute;
+    font-size: 5rem;
+    color: var(--grove-green);
+    opacity: 0.6;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Permanent Marker', cursive;
+    pointer-events: none;
+}
+
+.small-board.won-o::after {
+    content: "O";
+    position: absolute;
+    font-size: 5rem;
+    color: var(--ballas-purple);
+    opacity: 0.6;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Permanent Marker', cursive;
+    pointer-events: none;
+}
+
+.x, .won-x .small-cell { color: var(--grove-green); }
+.o, .won-o .small-cell { color: var(--ballas-purple); }
+
+.title { font-family: 'Permanent Marker', cursive; font-size: 2.5rem; margin-bottom: 10px; }
+.green-text { color: var(--grove-green); }
+.purple-text { color: var(--ballas-purple); }
+.scoreboard { display: flex; justify-content: space-between; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; margin-top: 15px; }
+.score-box { display: flex; flex-direction: column; font-weight: bold; }
+.score-box span:last-child { font-size: 1.5rem; }
+.grove { color: var(--grove-green); }
+.ballas { color: var(--ballas-purple); }
+#restart-btn { width: 100%; padding: 15px; background: transparent; border: 2px solid var(--text-white); color: var(--text-white); font-weight: 900; cursor: pointer; text-transform: uppercase; border-radius: 8px; transition: 0.3s; }
+#restart-btn:hover { background: var(--text-white); color: #000; }

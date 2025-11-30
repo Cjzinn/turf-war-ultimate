@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turf War: Ultimate</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="settings-btn" id="settings-btn">⚙️</div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h2>ESCOLHA A DISPUTA</h2>
+            <button class="mode-btn" onclick="switchMode('v1')">TURF WAR V1 (Clássico)</button>
+            <button class="mode-btn" onclick="switchMode('v2')">TURF WAR V2 (Ultimate)</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="title">TURF <span class="green-text">WAR</span> <span id="version-badge" class="badge">V1</span></h1>
+            <div class="status" id="status-display">Vez da <span class="green-text">GROVE (X)</span></div>
+        </header>
+
+        <div class="game-grid" id="game-grid-v1">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <div class="ultimate-grid hidden" id="game-grid-v2">
+            </div>
+
+        <button id="restart-btn">REINICIAR DISPUTA</button>
+
+        <div class="scoreboard">
+            <div class="score-box grove">
+                <span class="score-label">GROVE</span>
+                <span id="score-x">0</span>
+            </div>
+            <div class="score-box ballas">
+                <span class="score-label">BALLAS</span>
+                <span id="score-o">0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
