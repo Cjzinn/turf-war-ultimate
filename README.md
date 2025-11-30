@@ -5,7 +5,7 @@
 ![Preview do Projeto](./Screen.png)
 ![Preview do Projeto](./Screen1.png)
 
-Você pode visualizar o layout o projeto através [deste link]().
+Você pode visualizar o projeto através [deste link](https://cjzinn.github.io/turf-war-ultimate/).
 
 ## 💻 Sobre o Projeto
 
@@ -45,7 +45,7 @@ O Jogo da Velha Ultimate funciona de forma diferente:
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com/Cjzinn/keygen-grove.git
+   git clone https://github.com/Cjzinn/turf-war-ultimate.git
 
 ## 🧠 Destaque do Código
 
