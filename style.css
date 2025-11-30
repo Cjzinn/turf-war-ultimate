@@ -4,10 +4,8 @@
     --grove-green: #4caf50;
     --ballas-purple: #9c27b0;
     --text-white: #ffffff;
-    --highlight: rgba(255, 255, 255, 0.15); /* Cor para mostrar onde deve jogar */
+    --highlight: rgba(255, 255, 255, 0.15);
 }
-
-/* ... (Mantenha o reset e body igual ao anterior) ... */
 
 body {
     background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('gta-theme.jpg');
@@ -30,11 +28,10 @@ body {
     border: 1px solid rgba(255,255,255,0.1);
     box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     backdrop-filter: blur(10px);
-    max-width: 500px; /* Aumentei um pouco pro V2 caber */
+    max-width: 500px;
     width: 95%;
 }
 
-/* --- Botão de Configuração e Modal --- */
 .settings-btn {
     position: absolute;
     top: 20px;
@@ -48,7 +45,7 @@ body {
 .settings-btn:hover { transform: rotate(90deg); }
 
 .modal {
-    display: none; /* Escondido por padrão */
+    display: none;
     position: fixed;
     top: 0; left: 0;
     width: 100%; height: 100%;
@@ -87,7 +84,6 @@ body {
 
 .mode-btn:hover { background: var(--grove-green); color: black; }
 
-/* --- Badge de Versão --- */
 .badge {
     font-size: 0.8rem;
     background: #333;
@@ -97,7 +93,6 @@ body {
     font-family: 'Inter', sans-serif;
 }
 
-/* --- Grid V1 (Clássico) --- */
 .game-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -106,7 +101,7 @@ body {
 }
 
 .cell {
-    height: 80px; /* Um pouco menor para caber na tela se for mobile */
+    height: 80px;
     background-color: rgba(0, 0, 0, 0.3);
     border-radius: 8px;
     border: 2px solid rgba(255,255,255,0.05);
@@ -119,30 +114,27 @@ body {
     user-select: none;
 }
 
-/* --- GRID V2 (ULTIMATE) --- */
 .hidden { display: none !important; }
 
 .ultimate-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px; /* Espaço entre os tabuleiros grandes */
+    gap: 5px;
     margin-bottom: 20px;
-    background-color: #000; /* Linhas divisórias pretas */
+    background-color: #000;
     padding: 5px;
     border-radius: 10px;
 }
 
-/* O Tabuleiro Pequeno (3x3) */
 .small-board {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     background-color: #161616;
     padding: 2px;
-    position: relative; /* Para o overlay de vitória */
+    position: relative;
 }
 
-/* Destaque para o tabuleiro onde o jogador DEVE jogar */
 .small-board.active-target {
     background-color: #000; 
     box-shadow: 0 0 15px rgba(76, 175, 80, 0.4);

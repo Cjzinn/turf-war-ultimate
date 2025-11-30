@@ -1,4 +1,3 @@
-// --- ELEMENTOS ---
 const statusDisplay = document.getElementById('status-display');
 const restartBtn = document.getElementById('restart-btn');
 const versionBadge = document.getElementById('version-badge');
@@ -6,39 +5,28 @@ const scoreXDisplay = document.getElementById('score-x');
 const scoreODisplay = document.getElementById('score-o');
 const gameGridV1 = document.getElementById('game-grid-v1');
 const gameGridV2 = document.getElementById('game-grid-v2');
-
-// Configurações do Modal
 const settingsBtn = document.getElementById('settings-btn');
 const modal = document.getElementById('settings-modal');
 const closeModal = document.getElementById('close-modal');
 
-// --- VARIÁVEIS DE ESTADO ---
-let currentGameMode = 'v1'; // 'v1' ou 'v2'
+let currentGameMode = 'v1';
 let currentPlayer = "X"; 
 let gameActive = true;
 let scoreX = 0;
 let scoreO = 0;
 
-// Estado V1
 let gameStateV1 = ["", "", "", "", "", "", "", "", ""];
 
-// Estado V2
-// 9 tabuleiros pequenos, cada um com 9 células
 let gameStateV2 = Array(9).fill(null).map(() => Array(9).fill(""));
-// Estado dos 9 tabuleiros principais (quem ganhou qual quadrado grande)
 let bigBoardState = ["", "", "", "", "", "", "", "", ""];
-// Onde o jogador DEVE jogar (index 0-8). Se null, pode jogar em qualquer lugar.
 let nextAllowedBoard = null;
 
-// Combinações de Vitória (padrão para 3x3)
 const winningConditions = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], 
     [0, 3, 6], [1, 4, 7], [2, 5, 8], 
     [0, 4, 8], [2, 4, 6]
 ];
 
-// --- INICIALIZAÇÃO ---
-// Gera o grid do V2 dinamicamente
 function initV2Grid() {
     gameGridV2.innerHTML = '';
     for (let i = 0; i < 9; i++) {
@@ -59,12 +47,10 @@ function initV2Grid() {
 }
 initV2Grid();
 
-// Eventos V1
 document.querySelectorAll('#game-grid-v1 .cell').forEach(cell => {
     cell.addEventListener('click', handleV1Click);
 });
 
-// --- LÓGICA DO MENU ---
 settingsBtn.onclick = () => modal.style.display = "flex";
 closeModal.onclick = () => modal.style.display = "none";
 window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
@@ -85,7 +71,6 @@ function switchMode(mode) {
     }
 }
 
-// --- LÓGICA DO JOGO V1 (Simples) ---
 function handleV1Click(e) {
     if (currentGameMode !== 'v1') return;
     const cell = e.target;
@@ -108,84 +93,61 @@ function checkResultV1() {
         return;
     }
     if (!gameStateV1.includes("")) {
-        endGame(true); // Empate
+        endGame(true);
         return;
     }
     changePlayer();
 }
 
-// --- LÓGICA DO JOGO V2 (Ultimate) ---
 function handleV2Click(e) {
-    // Verifica se está no modo V2 e se o jogo está ativo
     if (currentGameMode !== 'v2' || !gameActive) return;
     
     const boardIndex = parseInt(e.target.getAttribute('data-board'));
     const cellIndex = parseInt(e.target.getAttribute('data-cell'));
 
-    // 1. Validação: O jogador está jogando no tabuleiro permitido?
-    // Se nextAllowedBoard não for null, ele SÓ pode jogar naquele tabuleiro.
     if (nextAllowedBoard !== null && nextAllowedBoard !== boardIndex) {
         return; 
     }
 
-    // 2. Validação: A célula está vazia e o tabuleiro grande ainda está ativo?
     if (gameStateV2[boardIndex][cellIndex] !== "" || bigBoardState[boardIndex] !== "") {
         return;
     }
 
-    // --- JOGADA ACEITA ---
-    
-    // Marca no estado
     gameStateV2[boardIndex][cellIndex] = currentPlayer;
     
-    // Atualiza Visual (Marca X ou O na célula)
     e.target.innerText = currentPlayer;
     e.target.classList.add(currentPlayer.toLowerCase());
 
-    // Flag para saber se acabou de ganhar este tabuleiro
     let boardWonJustNow = false;
 
-    // 3. Verifica se ganhou ESSE tabuleiro pequeno
     if (checkWin(gameStateV2[boardIndex])) {
-        // Atualiza o estado do tabuleiro grande
         bigBoardState[boardIndex] = currentPlayer;
         
-        // Adiciona a marcação visual de vitória no tabuleiro (X ou O gigante)
         const boardDiv = document.querySelector(`.small-board[data-board="${boardIndex}"]`);
         boardDiv.classList.add(`won-${currentPlayer.toLowerCase()}`);
         
-        // Marca que houve uma conquista nesta jogada
         boardWonJustNow = true; 
     }
 
-    // 4. Verifica se ganhou o JOGO GRANDE (Fim de jogo)
     if (checkWin(bigBoardState)) {
         endGame(false);
         return;
     }
-
-    // 5. Define o próximo tabuleiro permitido (LÓGICA CORRIGIDA)
     
     if (boardWonJustNow) {
-        // REGRA PERSONALIZADA: 
-        // Se a jogada conquistou um tabuleiro, o adversário ganha "Free Move" (joga onde quiser).
         nextAllowedBoard = null; 
     } else {
-        // Regra Padrão: O adversário deve jogar no tabuleiro correspondente à célula clicada
         nextAllowedBoard = cellIndex;
 
-        // Exceção Padrão: Se o tabuleiro de destino JÁ estava ganho ou está cheio
         if (bigBoardState[nextAllowedBoard] !== "" || isBoardFull(gameStateV2[nextAllowedBoard])) {
-            nextAllowedBoard = null; // Libera para jogar em qualquer lugar
+            nextAllowedBoard = null;
         }
     }
 
-    // Atualiza os destaques visuais (bordas verdes) e troca o turno
     updateActiveBoardsVisual();
     changePlayer();
 }
 
-// Atualiza o visual para mostrar onde pode jogar
 function updateActiveBoardsVisual() {
     const allBoards = document.querySelectorAll('.small-board');
     allBoards.forEach(b => b.classList.remove('active-target'));
@@ -193,18 +155,14 @@ function updateActiveBoardsVisual() {
     if (!gameActive) return;
 
     if (nextAllowedBoard === null) {
-        // Pode jogar em todos que não foram ganhos
         allBoards.forEach((b, index) => {
             if (bigBoardState[index] === "") b.classList.add('active-target');
         });
     } else {
-        // Só pode jogar no específico
         const target = document.querySelector(`.small-board[data-board="${nextAllowedBoard}"]`);
         if (target) target.classList.add('active-target');
     }
 }
-
-// --- FUNÇÕES UTILITÁRIAS COMUNS ---
 
 function checkWin(board) {
     for (let i = 0; i <= 7; i++) {
@@ -246,7 +204,6 @@ function endGame(draw) {
             scoreODisplay.innerText = scoreO;
         }
     }
-    // Remove destaques de onde jogar
     document.querySelectorAll('.small-board').forEach(b => b.classList.remove('active-target'));
 }
 
@@ -267,6 +224,6 @@ function restartGame() {
     } else {
         gameStateV2 = Array(9).fill(null).map(() => Array(9).fill(""));
         bigBoardState = ["", "", "", "", "", "", "", "", ""];
-        initV2Grid(); // Recria o grid limpo
+        initV2Grid();
     }
 }
